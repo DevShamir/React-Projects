@@ -3,9 +3,18 @@ const cors = require('cors');
 const bodyParser = require('body-parser');
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
-app.use(cors({ origin: 'http://localhost:3000', credentials: true }));
+// Allow both local and Vercel frontend
+app.use(cors({
+    origin: [
+        'http://localhost:3000',
+        'http://localhost:5173',
+        'https://your-vercel-app.vercel.app'  // Replace after Vercel deploy
+    ],
+    credentials: true
+}));
+
 app.use(bodyParser.json());
 
 // Import routes
